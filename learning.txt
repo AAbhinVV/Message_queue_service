@@ -1,0 +1,20 @@
+Producer, consumer, 
+joblifecycle - status - waiting, delayed, active, completed, failed, delayed retry, paused
+job options - metadata like delays, attempts, backoff(backoff strategy on job failure), LIFO(use LIFo instead of FIFO), priority(numeric priority order, higher processed sooner), repaeat(repeat job on cron schedule)
+
+queue events - waiting, active, completed, failed, paused, resumed, cleaned
+
+throttling - delaying and restricting message queue requests to a limit
+throttling is not saem as rate limiting as rate limiting impleis strict rules and policies and restricts requests, while trhottling delaysrequests to smooth out traffic and maintain service qualit preventing server overload
+
+Best Practices
+
+Use a separate Redis database for BullMQ to avoid clashes
+Prefix queue names to avoid collisions
+Make job handlers idempotent so jobs can retry safely
+Handle errors and reject promises properly so jobs retry
+Monitor and alert on failed jobs
+Tune concurrency and rate limits to balance performance and load
+Stress test queues before production use
+Use multiple queues/workers for different types of jobs
+Follow Twelve Factor App principles to build stateless, scalable workers
